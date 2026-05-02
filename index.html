@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Duta - Cloud Version</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .sidebar-item:hover { background: #f8fafc; color: #2563eb; }
+        .active-nav { background: #2563eb !important; color: white !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- APLIKASI UTAMA (Tersembunyi sebelum login) -->
+    <div id="app-container" class="hidden flex h-screen overflow-hidden fade-in">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-white border-r flex flex-col shadow-sm z-20">
+            <div class="p-8 border-b">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-blue-200">D</div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-none">DUTA MGMT</h1>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Enterprise V2</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-6 space-y-2">
+                <button class="active-nav w-full flex items-center gap-4 px-5 py-3.5 rounded-xl font-bold transition-all">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+                </button>
+                <button class="sidebar-item w-full flex items-center gap-4 px-5 py-3.5 rounded-xl font-semibold text-slate-500 transition-all">
+                    <i class="fa-solid fa-users w-5"></i> Data Duta
+                </button>
+                <button class="sidebar-item w-full flex items-center gap-4 px-5 py-3.5 rounded-xl font-semibold text-slate-500 transition-all">
+                    <i class="fa-solid fa-file-invoice-dollar w-5"></i> Transaksi
+                </button>
+            </nav>
+
+            <div class="p-6 border-t">
+                <div class="bg-slate-50 p-4 rounded-2xl mb-4 border border-slate-100">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Status Server</p>
+                    <div class="flex items-center gap-2 text-xs font-bold text-green-600">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Terhubung Cloud
+                    </div>
+                </div>
+                <button onclick="location.reload()" class="w-full py-3.5 text-red-600 font-bold hover:bg-red-50 rounded-xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar Sistem
+                </button>
+            </div>
+        </aside>
+
+        <!-- Area Konten -->
+        <main class="flex-1 flex flex-col bg-slate-50 relative overflow-hidden">
+            <header class="h-20 bg-white/80 backdrop-blur-md border-b flex items-center justify-between px-10 z-10">
+                <h2 class="font-bold text-xl text-slate-800">Dashboard Ringkasan</h2>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <p id="user-display-name" class="text-sm font-bold text-slate-900 leading-none"></p>
+                        <span id="user-role" class="text-[10px] text-blue-600 font-bold uppercase">Administrator</span>
+                    </div>
+                    <div class="w-10 h-10 bg-slate-100 rounded-full border-2 border-white shadow-sm flex items-center justify-center text-slate-400">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div id="main-content" class="p-10 overflow-y-auto">
+                <!-- Konten dinamis akan dimuat di sini -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-sm text-slate-500 font-medium">Total Penjualan</p>
+                        <h4 class="text-2xl font-bold mt-1">Rp 0</h4>
+                    </div>
+                    <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-sm text-slate-500 font-medium">Total Pembelian</p>
+                        <h4 class="text-2xl font-bold mt-1">Rp 0</h4>
+                    </div>
+                    <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-sm text-slate-500 font-medium">Sisa Pagu</p>
+                        <h4 class="text-2xl font-bold mt-1 text-blue-600">Rp 0</h4>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-12 rounded-[3rem] shadow-sm border border-slate-100 text-center">
+                    <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                        <i class="fa-solid fa-cloud-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Koneksi Database Aktif</h3>
+                    <p class="text-slate-500 mt-2 max-w-md mx-auto">Sistem siap digunakan. Silakan pilih menu di samping untuk mulai mengelola data perusahaan Anda.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- HALAMAN LOGIN -->
+    <div id="login-screen" class="fixed inset-0 flex items-center justify-center p-6 bg-slate-100">
+        <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] opacity-30"></div>
+        
+        <div class="bg-white/80 backdrop-blur-xl p-10 md:p-12 rounded-[3rem] shadow-2xl w-full max-w-md border border-white relative z-10 fade-in">
+            <div class="text-center mb-10">
+                <div class="w-20 h-20 bg-blue-600 rounded-[2rem] mx-auto flex items-center justify-center text-white text-4xl font-bold mb-6 shadow-2xl shadow-blue-200">D</div>
+                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Selamat Datang</h2>
+                <p class="text-slate-500 mt-2 font-medium">Masuk ke Sistem Manajemen Duta</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-400 ml-4 uppercase tracking-wider">Username</label>
+                    <input type="text" id="username" required class="w-full px-6 py-4 bg-white border border-slate-200 rounded-2xl outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all font-medium" placeholder="Masukkan ID User">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-400 ml-4 uppercase tracking-wider">Password</label>
+                    <input type="password" id="password" required class="w-full px-6 py-4 bg-white border border-slate-200 rounded-2xl outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all font-medium" placeholder="••••••••">
+                </div>
+                
+                <div id="error-box" class="hidden p-4 bg-red-50 border border-red-100 rounded-2xl text-red-600 text-xs font-bold animate-shake"></div>
+
+                <button type="submit" id="btn-login" class="w-full py-5 bg-blue-600 text-white font-bold rounded-2xl shadow-xl shadow-blue-200 hover:bg-blue-700 hover:-translate-y-1 active:scale-95 transition-all mt-4">
+                    MASUK SEKARANG
+                </button>
+            </form>
+            
+            <div class="mt-10 pt-8 border-t border-slate-100 text-center text-slate-400">
+                <p class="text-[10px] font-bold uppercase tracking-widest leading-loose">
+                    Secured Enterprise System<br>
+                    © 2026 CV. Duta Sejahtera Bersama
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value.trim();
+            const btn = document.getElementById('btn-login');
+            const err = document.getElementById('error-box');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin mr-2"></i> Memvalidasi...';
+            err.classList.add('hidden');
+
+            // Memanggil fungsi login di Google Apps Script
+            if (typeof google !== 'undefined') {
+                google.script.run
+                    .withSuccessHandler(res => {
+                        if (res && res.success) {
+                            showDashboard(res.user);
+                        } else {
+                            showError(res ? res.message : "ID atau Password tidak terdaftar.");
+                        }
+                    })
+                    .withFailureHandler(e => showError("Gagal terhubung ke Cloud: " + e.message))
+                    .login({u, p});
+            } else {
+                showError("Aplikasi tidak terdeteksi di server Google. Pastikan URL benar.");
+                btn.disabled = false;
+                btn.innerText = 'MASUK SEKARANG';
+            }
+        }
+
+        function showError(msg) {
+            const btn = document.getElementById('btn-login');
+            const err = document.getElementById('error-box');
+            err.innerText = msg;
+            err.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerText = 'MASUK SEKARANG';
+        }
+
+        function showDashboard(user) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-container').classList.remove('hidden');
+            document.getElementById('user-display-name').innerText = user.nama;
+            document.getElementById('user-role').innerText = user.role || 'Administrator';
+        }
+    </script>
+
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+    </style>
+</body>
+</html>
